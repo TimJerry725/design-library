@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-product="energy">
+<head>
+  <meta charset="UTF-8">
+  <title>Iris Energy | No Data</title>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <style>
+    body {
+      margin: 0;
+      padding: var(--iris-page-padding);
+      box-sizing: border-box;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: var(--iris-bg);
+    }
+
+    .empty-state {
+      text-align: center;
+      max-width: 420px;
+      background: var(--iris-surface);
+      border: 1px solid var(--iris-border);
+      border-radius: 18px;
+      padding: var(--iris-panel-padding);
+    }
+
+    .illustration {
+      display: block;
+      width: min(320px, 100%);
+      height: auto;
+      margin: 0 auto 32px auto;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      margin-top: 16px;
+      background: var(--iris-brand-gradient);
+      color: var(--iris-primary-contrast);
+      padding: 12px 24px;
+      border-radius: var(--iris-button-radius);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="empty-state">
+    <img class="illustration" src="../assets/Logos/Empty State Illustration.svg" alt="Empty state illustration">
+    <h2>No energy assets found</h2>
+    <p>Get started by adding your first generation site, storage hub, or telemetry node to the platform.</p>
+    <a href="#" class="btn-primary">Add Your First Asset</a>
+  </div>
+  <script src="../references/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+.ant-btn {
+  padding: 8px 16px;
+  border-radius: var(--iris-button-radius);
+  border: 1px solid var(--iris-btn-default-border);
+  background: var(--iris-btn-default-bg);
+  color: var(--iris-text);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 14px;
+}
+
+.ant-btn:hover {
+  border-color: var(--iris-primary);
+  color: var(--iris-primary);
+}
+
+.ant-btn-primary {
+  background: var(--iris-primary);
+  border-color: var(--iris-primary);
+  color: var(--iris-primary-contrast);
+}
+.ant-btn-primary:hover { 
+  background: var(--iris-primary-hover);
+  border-color: var(--iris-primary-hover);
+  color: var(--iris-primary-contrast);
+}
+
+.ant-btn-dashed { 
+  border-style: dashed; 
+}
+
+.ant-btn-text { 
+  background: transparent; 
+  border-color: transparent; 
+}
+.ant-btn-text:hover {
+  background: var(--iris-surface-hover);
+}
+
+.ant-btn-link { 
+  background: transparent; 
+  border-color: transparent; 
+  color: var(--iris-primary); 
+}
+.ant-btn-link:hover {
+  color: var(--iris-primary-hover);
+}
+
+.component-demo {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 24px;
+  background: var(--iris-surface);
+  border: 1px solid var(--iris-border);
+  border-radius: 8px;
+}

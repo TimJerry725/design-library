@@ -1,0 +1,26 @@
+{
+  "name": "iris-suite-design-library",
+  "version": "1.0.0",
+  "description": "Iris Suite Design System & Component Library",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve .",
+    "dev": "serve . -p 8001",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "keywords": [
+    "design-system",
+    "ant-design",
+    "iris-suite",
+    "saas"
+  ],
+  "author": "Timothy",
+  "license": "MIT",
+  "devDependencies": {
+    "@storybook/addon-docs": "^10.3.5",
+    "@storybook/html-vite": "^10.3.5",
+    "serve": "^14.2.1",
+    "storybook": "^10.3.5"
+  }
+}

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-product="iris">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iris | Typography Library</title>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(var(--iris-secondary-rgb), 0.14), transparent 24%),
+        radial-gradient(circle at bottom right, rgba(var(--iris-tertiary-rgb), 0.12), transparent 28%),
+        var(--iris-bg);
+    }
+
+    .type-page {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+      display: grid;
+      gap: 24px;
+      box-sizing: border-box;
+    }
+
+    .type-hero,
+    .type-section,
+    .type-guidelines {
+      background: var(--iris-surface);
+      border: 1px solid var(--iris-border);
+      border-radius: 24px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.08);
+    }
+
+    .type-hero {
+      padding: 36px;
+      background-image:
+        linear-gradient(135deg, rgba(var(--iris-primary-rgb), 0.12), rgba(var(--iris-secondary-rgb), 0.08), rgba(var(--iris-tertiary-rgb), 0.1)),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 65%);
+    }
+
+    .type-hero-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .type-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.72fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .type-kicker {
+      margin-bottom: 0;
+      color: var(--iris-primary);
+    }
+
+    .type-theme-toggle {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      border: 1px solid var(--iris-border);
+      border-radius: 999px;
+      background: var(--iris-surface);
+      color: var(--iris-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .type-theme-toggle:hover {
+      transform: translateY(-1px);
+      border-color: var(--iris-primary);
+      color: var(--iris-primary);
+      box-shadow: 0 14px 28px rgba(var(--iris-primary-rgb), 0.16);
+    }
+
+    .type-hero-copy {
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .type-hero-copy .iris-h1 {
+      max-width: 16ch;
+      margin: 0;
+      font-size: var(--iris-type-h1-size);
+      line-height: var(--iris-type-h1-line);
+      letter-spacing: -0.08em;
+    }
+
+    .type-hero-copy .iris-body-lg {
+      max-width: 54ch;
+      margin-bottom: 0;
+    }
+
+    .type-font-grid,
+    .type-guideline-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .type-font-grid {
+      grid-template-columns: 1fr;
+      align-content: start;
+    }
+
+    .type-font-card {
+      border: 1px solid var(--iris-border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      background:
+        linear-gradient(180deg, rgba(var(--iris-primary-rgb), 0.06), rgba(var(--iris-primary-rgb), 0.02)),
+        var(--iris-surface);
+      display: grid;
+      gap: 10px;
+    }
+
+    .type-font-card .iris-code {
+      width: fit-content;
+    }
+
+    .type-font-sample-heading {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      line-height: 1.3;
+      letter-spacing: -0.04em;
+    }
+
+    .type-font-sample-body {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.68;
+    }
+
+    .type-section {
+      padding: 32px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .type-section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+      gap: 20px;
+      align-items: end;
+    }
+
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .type-card {
+      border: 1px solid var(--iris-border);
+      border-radius: 20px;
+      padding: 24px;
+      background:
+        linear-gradient(180deg, rgba(var(--iris-primary-rgb), 0.018), transparent 70%),
+        var(--iris-surface);
+      display: grid;
+      gap: 18px;
+    }
+
+    .type-card-top {
+      display: grid;
+      grid-template-columns: minmax(120px, 146px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .type-card-heading {
+      display: grid;
+      gap: 6px;
+    }
+
+    .type-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-start;
+      align-content: start;
+    }
+
+    .type-spec {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--iris-accent-soft);
+      color: var(--iris-primary);
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    .type-card-sample {
+      border: 1px solid rgba(var(--iris-primary-rgb), 0.14);
+      border-radius: 16px;
+      padding: 18px;
+      background:
+        linear-gradient(180deg, rgba(var(--iris-primary-rgb), 0.08), rgba(var(--iris-primary-rgb), 0.025)),
+        var(--iris-surface);
+    }
+
+    .type-card-display .type-card-sample {
+      min-height: 150px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .type-card .iris-h1,
+    .type-card .iris-h2,
+    .type-card .iris-h3,
+    .type-card .iris-h4,
+    .type-card .iris-h5,
+    .type-card .iris-h6,
+    .type-card .iris-label,
+    .type-card .iris-caption,
+    .type-card .iris-lead,
+    .type-card .iris-body,
+    .type-card .iris-body-sm {
+      margin: 0;
+    }
+
+    .type-card .iris-h1,
+    .type-card .iris-h2,
+    .type-card .iris-h3,
+    .type-card .iris-h4,
+    .type-card .iris-h5,
+    .type-card .iris-h6 {
+      max-width: 100%;
+    }
+
+    .type-card p {
+      margin: 0;
+    }
+
+    .type-guidelines {
+      padding: 32px;
+    }
+
+    .type-guideline-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .type-guideline-card {
+      border: 1px solid var(--iris-border);
+      border-radius: 18px;
+      padding: 22px;
+      background:
+        linear-gradient(180deg, rgba(var(--iris-primary-rgb), 0.04), transparent 75%),
+        var(--iris-surface);
+      display: grid;
+      gap: 12px;
+    }
+
+    .type-rule-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--iris-text-secondary);
+      display: grid;
+      gap: 8px;
+    }
+
+    @media (max-width: 1080px) {
+      .type-hero-grid,
+      .type-section-head {
+        grid-template-columns: 1fr;
+      }
+
+      .type-hero-copy .iris-h1 {
+        max-width: 12ch;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .type-grid,
+      .type-guideline-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .type-card-top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .type-page {
+        padding: 20px 16px 48px;
+      }
+
+      .type-hero,
+      .type-section,
+      .type-guidelines {
+        padding: 20px;
+        border-radius: 20px;
+      }
+
+      .type-hero-topbar {
+        margin-bottom: 20px;
+      }
+
+      .type-hero-copy .iris-h1 {
+        max-width: 100%;
+      }
+
+      .type-card,
+      .type-guideline-card,
+      .type-font-card {
+        padding: 18px;
+      }
+
+      .type-card-sample {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="type-page">
+    <section class="type-hero">
+      <div class="type-hero-topbar">
+        <div class="type-kicker iris-label">Typography Library</div>
+        <button class="type-theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+          <span class="iris-theme-toggle-icon" data-theme-toggle-icon aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="type-hero-grid">
+        <div class="type-hero-copy">
+          <div class="iris-h1">IBM Plex Mono leads the hierarchy. IBM Plex Sans supports the reading flow.</div>
+          <p class="iris-body-lg">Use IBM Plex Mono for headings, labels, and high-emphasis UI moments. Use IBM Plex Sans for paragraph copy, supporting text, and general reading surfaces. The shared heading scale now starts at `32px` and steps down from there.</p>
+        </div>
+
+        <div class="type-font-grid">
+          <article class="type-font-card">
+            <div class="iris-label">Primary Typeface</div>
+            <div class="type-font-sample-heading">IBM Plex Mono</div>
+            <span class="iris-code">--font-heading</span>
+            <p class="iris-body-sm">Best for hero titles, section headers, labels, stats, and high-signal interface text.</p>
+          </article>
+
+          <article class="type-font-card">
+            <div class="iris-label">Secondary Typeface</div>
+            <div class="type-font-sample-body">IBM Plex Sans</div>
+            <span class="iris-code">--font-body</span>
+            <p class="iris-body-sm">Best for paragraph copy, descriptions, helper text, tables, forms, and general reading UI.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="type-section">
+      <div class="type-section-head">
+        <div>
+          <div class="iris-label">Heading Scale</div>
+          <div class="iris-h3">Class Breakdown For Titles And Headers</div>
+        </div>
+        <p class="iris-body-sm">Mono-led heading system for product pages, dashboards, and navigation anchors, capped at `32px` for consistency.</p>
+      </div>
+
+      <div class="type-grid">
+        <article class="type-card type-card-display">
+          <div class="type-card-top">
+            <div class="type-card-heading">
+              <div class="iris-label">Class</div>
+              <span class="iris-code">.iris-h1</span>
+            </div>
+            <div class="type-specs">
+              <span class="type-spec">IBM Plex Mono</span>
+              <span class="type-spec">32px</span>
+              <span class="type-spec">700</span>
+              <span class="type-spec">Page title</span>
+            </div>
+          </div>
+          <div class="type-card-sample">
+            <div class="iris-h1">System Level Heading</div>
+          </div>
+          <p class="iris-body-sm">Use for the strongest page title or hero statement. One per screen is the safest pattern.</p>
+        </article>
+
+        <article class="type-card type-card-display">
+          <div class="type-card-top">
+            <div class="type-card-heading">
+              <div class="iris-label">Class</div>
+              <span class="iris-code">.iris-h2</span>
+            </div>
+            <div class="type-specs">
+              <span class="type-spec">IBM Plex Mono</span>
+              <span class="type-spec">28px</span>
+              <span class="type-spec">700</span>
+              <span class="type-spec">Section header</span>
+            </div>
+          </div>
+          <div class="type-card-sample">
+            <div class="iris-h2">Section Heading</div>
+          </div>
+          <p class="iris-body-sm">Use for primary content sections, key dashboard bands, and top-level feature blocks.</p>
+        </article>
+
+        <article class="type-card type-card-display">
+          <div class="type-card-top">
+            <div class="type-card-heading">
+              <div class="iris-label">Class</div>
+              <span class="iris-code">.iris-h3</span>
+            </div>
+            <div class="type-specs">
+              <span class="type-spec">IBM Plex Mono</span>
+              <span class="type-spec">24px</span>
+              <span class="type-spec">600</span>
+              <span class="type-spec">Card title</span>
+            </div>
+          </div>
+          <div class="type-card-sample">
+            <div class="iris-h3">Card Group Heading</div>
+          </div>
+          <p class="iris-body-sm">Use for dashboard cards, panel headings, modals, and component section labels.</p>
+        </article>
+
+        <article class="type-card type-card-display">
+          <div class="type-card-top">
+            <div class="type-card-heading">
+              <div class="iris-label">Class</div>
+              <span class="iris-code">.iris-h4</span>
+            </div>
+            <div class="type-specs">
+              <span class="type-spec">IBM Plex Mono</span>
+              <span class="type-spec">20px</span>
+              <span class="type-spec">600</span>
+              <span class="type-spec">Subsection</span>
+            </div>
+          </div>
+          <div class="type-card-sample">
+            <div class="iris-h4">Subsection Heading</div>
+          </div>
+          <p class="iris-body-sm">Use for nested content groups, filters, table blocks, and supporting module titles.</p>
+        </article>
+
+        <article class="type-card type-card-display">
+          <div class="type-card-top">
+            <div class="type-card-heading">
+              <div class="iris-label">Class</div>
+              <span class="iris-code">.iris-h5</span>
+            </div>
+            <div class="type-specs">
+              <span class="type-spec">IBM Plex Mono</span>
+              <span class="type-spec">16px</span>
+              <span class="type-spec">600</span>
+              <span class="type-spec">Inline emphasis</span>
+            </div>
+          </div>
+          <div class="type-card-sample">
+            <div class="iris-h5">Compact Heading</div>
+          </div>
+          <p class="iris-body-sm">Use for inline headings inside cards, drawers, charts, and settings clusters.</p>
+        </article>
+
+        <article class="type-card type-card-display">
+          <div class="type-card-top">
+            <div class="type-card-heading">
+              <div class="iris-label">Class</div>
+              <span class="iris-code">.iris-h6</span>
+            </div>
+            <div class="type-specs">
+              <span class="type-spec">IBM Plex Mono</span>
+              <span class="type-spec">14px</span>
+              <span class="type-spec">600</span>
+              <span class="type-spec">Eyebrow / meta</span>
+            </div>
+          </div>
+          <div class="type-card-sample">
+            <div class="iris-h6">Micro Heading</div>
+          </div>
+          <p class="iris-body-sm">Use for eyebrow labels, overviews, stat labels, and small structured metadata.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="type-section">
+      <div class="type-section-head">
+        <div>
+          <div class="iris-label">Reading Scale</div>
+          <div class="iris-h3">Body Text, Labels, And Support Styles</div>
+        </div>
+        <p class="iris-body-sm">Sans-led support system for descriptions, helper text, UI copy, and long-form reading.</p>
+      </div>
+
+      <div class="type-grid">
+        <article class="type-card">
+          <div class="type-card-top">
+            <div class="type-card-heading">
+              <div class="iris-label">Class</div>
+              <span class="iris-code">.iris-lead</span>
+            </div>
+            <div class="type-specs">
+              <span class="type-spec">IBM Plex Sans</span>
+              <span class="type-spec">Lead copy</span>
+            </div>
+          </div>
+          <div class="type-card-sample">
+            <p class="iris-lead">Use this for intro paragraphs and large supporting copy that follows a heading.</p>
+          </div>
+        </article>
+
+        <article class="type-card">
+          <div class="type-card-top">
+            <div class="type-card-heading">
+              <div class="iris-label">Class</div>
+              <span class="iris-code">.iris-body</span>
+            </div>
+            <div class="type-specs">
+              <span class="type-spec">IBM Plex Sans</span>
+              <span class="type-spec">Default paragraph</span>
+            </div>
+          </div>
+          <div class="type-card-sample">
+            <p class="iris-body">Use this for normal body copy, dashboard descriptions, product detail copy, and form support text.</p>
+          </div>
+        </article>
+
+        <article class="type-card">
+          <div class="type-card-top">
+            <div class="type-card-heading">
+              <div class="iris-label">Class</div>
+              <span class="iris-code">.iris-body-sm</span>
+            </div>
+            <div class="type-specs">
+              <span class="type-spec">IBM Plex Sans</span>
+              <span class="type-spec">Helper text</span>
+            </div>
+          </div>
+          <div class="type-card-sample">
+            <p class="iris-body-sm">Use for meta copy, table notes, timestamps, empty state support, and compact descriptive content.</p>
+          </div>
+        </article>
+
+        <article class="type-card">
+          <div class="type-card-top">
+            <div class="type-card-heading">
+              <div class="iris-label">Class</div>
+              <span class="iris-code">.iris-label</span>
+            </div>
+            <div class="type-specs">
+              <span class="type-spec">IBM Plex Mono</span>
+              <span class="type-spec">Label / primary use</span>
+            </div>
+          </div>
+          <div class="type-card-sample">
+            <div class="iris-label">Interface Label Example</div>
+          </div>
+          <p class="iris-body-sm">Use for interface labels, tab names, data callouts, and small high-emphasis UI text.</p>
+        </article>
+
+        <article class="type-card">
+          <div class="type-card-top">
+            <div class="type-card-heading">
+              <div class="iris-label">Class</div>
+              <span class="iris-code">.iris-caption</span>
+            </div>
+            <div class="type-specs">
+              <span class="type-spec">IBM Plex Sans</span>
+              <span class="type-spec">Caption</span>
+            </div>
+          </div>
+          <div class="type-card-sample">
+            <div class="iris-caption">Caption text for charts, log rows, image descriptions, and legal copy.</div>
+          </div>
+          <p class="iris-body-sm">Use sparingly where text should recede beneath the main reading layer.</p>
+        </article>
+
+        <article class="type-card">
+          <div class="type-card-top">
+            <div class="type-card-heading">
+              <div class="iris-label">Class</div>
+              <span class="iris-code">.iris-code</span>
+            </div>
+            <div class="type-specs">
+              <span class="type-spec">IBM Plex Mono</span>
+              <span class="type-spec">Token / class chip</span>
+            </div>
+          </div>
+          <div class="type-card-sample">
+            <div><span class="iris-code">.iris-h1</span> <span class="iris-code">--font-heading</span> <span class="iris-code">16 / 1.68</span></div>
+          </div>
+          <p class="iris-body-sm">Use for class names, token names, code fragments, and compact references in documentation.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="type-guidelines">
+      <div class="type-section-head">
+        <div>
+          <div class="iris-label">Usage Guidance</div>
+          <div class="iris-h3">Simple Rules For The Font System</div>
+        </div>
+      </div>
+
+      <div class="type-guideline-grid">
+        <article class="type-guideline-card">
+          <div class="iris-h5">1. Mono For Structure</div>
+          <ul class="type-rule-list iris-body-sm">
+            <li>Use IBM Plex Mono for all headings and important UI labels.</li>
+            <li>Keep heading sizes on the shared scale: `32`, `28`, `24`, `20`, `16`, `14`.</li>
+            <li>Keep it strongest on titles, counters, tabs, and high-signal navigation.</li>
+            <li>Avoid using it for long paragraphs.</li>
+          </ul>
+        </article>
+
+        <article class="type-guideline-card">
+          <div class="iris-h5">2. Sans For Reading</div>
+          <ul class="type-rule-list iris-body-sm">
+            <li>Use IBM Plex Sans for body copy, descriptions, forms, tables, and notes.</li>
+            <li>This should carry the main reading load across the product.</li>
+            <li>Keep line length comfortable for long blocks.</li>
+          </ul>
+        </article>
+
+        <article class="type-guideline-card">
+          <div class="iris-h5">3. Class First</div>
+          <ul class="type-rule-list iris-body-sm">
+            <li>Prefer shared classes like <span class="iris-code">.iris-h2</span> and <span class="iris-code">.iris-body</span>.</li>
+            <li>Only add one-off type sizes when the system truly does not fit.</li>
+            <li>That keeps the library readable and consistent across pages.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="../references/app.js"></script>
+</body>
+</html>

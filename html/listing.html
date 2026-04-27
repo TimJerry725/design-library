@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-product="energy">
+<head>
+  <meta charset="UTF-8">
+  <title>Iris Energy | Assets</title>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <style>
+    body {
+      margin: 0;
+      padding: var(--iris-page-padding);
+      background: var(--iris-bg);
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      gap: 16px;
+    }
+
+    .search-input {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--iris-border);
+      width: 320px;
+      background: var(--iris-surface);
+      color: var(--iris-text);
+    }
+
+    .primary-btn {
+      background: var(--iris-brand-gradient);
+      color: var(--iris-primary-contrast);
+      border: none;
+      padding: 10px 18px;
+      border-radius: var(--iris-button-radius);
+      cursor: pointer;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--iris-surface);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--iris-border);
+    }
+
+    .table th {
+      text-align: left;
+      background: var(--iris-bg);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--iris-border);
+      color: var(--iris-text-secondary);
+    }
+
+    .table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--iris-divider);
+    }
+
+    .status-badge {
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .status-online {
+      background: rgba(var(--iris-success-rgb), 0.12);
+      color: var(--iris-success);
+    }
+
+    .status-offline {
+      background: rgba(var(--iris-error-rgb), 0.12);
+      color: var(--iris-error);
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <input class="search-input" type="text" placeholder="Search sites or nodes...">
+    <button class="primary-btn">+ Add Energy Asset</button>
+  </div>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Node ID</th>
+        <th>Site Name</th>
+        <th>Status</th>
+        <th>Live Output</th>
+        <th>Last Seen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>ENG-001</strong></td>
+        <td>Bayswater Solar Hub</td>
+        <td><span class="status-badge status-online">HEALTHY</span></td>
+        <td>12.4 MW</td>
+        <td>2 mins ago</td>
+      </tr>
+      <tr>
+        <td><strong>ENG-002</strong></td>
+        <td>Westfield Storage East</td>
+        <td><span class="status-badge status-offline">OFFLINE</span></td>
+        <td>0.0 MW</td>
+        <td>14 hours ago</td>
+      </tr>
+    </tbody>
+  </table>
+  <script src="../references/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+.ant-badge {
+  background: var(--iris-primary);
+  color: var(--iris-primary-contrast);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ant-tag {
+  background: var(--iris-surface-hover);
+  border: 1px solid var(--iris-border);
+  color: var(--iris-text-secondary);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  display: inline-block;
+}
+
+.ant-tag-red { 
+  background: var(--iris-accent-soft); 
+  color: var(--iris-primary); 
+  border-color: var(--iris-accent-border); 
+}
+
+.ant-tag-green {
+  background: rgba(var(--iris-success-rgb), 0.12);
+  color: var(--iris-success);
+  border-color: rgba(var(--iris-success-rgb), 0.3);
+}
+
+.ant-tag-blue {
+  background: rgba(var(--iris-info-rgb), 0.12);
+  color: var(--iris-info);
+  border-color: rgba(var(--iris-info-rgb), 0.3);
+}
+
+.component-demo {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 24px;
+  background: var(--iris-surface);
+  border: 1px solid var(--iris-border);
+  border-radius: 8px;
+  flex-wrap: wrap;
+}

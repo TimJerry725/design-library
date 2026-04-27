@@ -1,0 +1,43 @@
+.ant-alert {
+  padding: 12px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--iris-border);
+  background: var(--iris-surface-hover);
+  color: var(--iris-text);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.5;
+}
+
+.ant-alert-success {
+  background: rgba(var(--iris-success-rgb), 0.12);
+  border-color: rgba(var(--iris-success-rgb), 0.4);
+  color: var(--iris-success);
+}
+.ant-alert-success .strong-text { color: var(--iris-success); font-weight: 600; }
+
+.ant-alert-error {
+  background: rgba(var(--iris-error-rgb), 0.12);
+  border-color: rgba(var(--iris-error-rgb), 0.4);
+  color: var(--iris-error);
+}
+.ant-alert-error .strong-text { color: var(--iris-error); font-weight: 600; }
+
+.ant-alert-info {
+  background: rgba(var(--iris-info-rgb), 0.12);
+  border-color: rgba(var(--iris-info-rgb), 0.4);
+  color: var(--iris-info);
+}
+.ant-alert-info .strong-text { color: var(--iris-info); font-weight: 600; }
+
+.component-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: var(--iris-surface);
+  border: 1px solid var(--iris-border);
+  border-radius: 8px;
+}

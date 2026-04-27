@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-product="energy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iris Energy | Master Layout</title>
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../references/layout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="iris-sidebar-layout">
+    <aside class="iris-sidebar">
+        <div class="iris-sidebar-header">
+            <span class="iris-logo">IRIS ENERGY</span>
+        </div>
+        <nav class="iris-nav">
+            <a href="#" class="iris-nav-item active"><i class="fa-solid fa-bolt"></i> Energy Dashboard</a>
+            <a href="#" class="iris-nav-item"><i class="fa-solid fa-solar-panel"></i> Grid Sites</a>
+            <a href="#" class="iris-nav-item"><i class="fa-solid fa-battery-half"></i> Storage Hubs</a>
+            <a href="#" class="iris-nav-item"><i class="fa-solid fa-boxes-stacked"></i> Asset Library</a>
+        </nav>
+    </aside>
+
+    <main class="iris-main">
+        <header class="iris-header">
+            <div class="iris-header-copy">
+                <div class="iris-header-title">Energy Overview</div>
+                <div class="iris-header-path">/ Main Hub</div>
+            </div>
+            <div class="iris-header-actions">
+                <button class="iris-icon-button" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+                    <span class="iris-theme-toggle-icon" data-theme-toggle-icon aria-hidden="true"></span>
+                </button>
+                <button class="iris-icon-button" type="button" aria-label="View notifications">
+                    <i class="fa-solid fa-bell"></i>
+                </button>
+                <div class="iris-avatar">IE</div>
+            </div>
+        </header>
+
+        <div class="iris-content">
+            <div class="iris-overview-grid">
+                <div class="charger-status-card">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="font-weight: bold;">Node ENG-9421</span>
+                        <div class="status-indicator status-online">● Healthy</div>
+                    </div>
+                    <div style="font-size: 0.9rem; color: var(--iris-text-secondary);">Site: North Bayswater Solar Hub</div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.8rem;">
+                            <span>Live output vs capacity</span>
+                            <span>68%</span>
+                        </div>
+                        <div class="gauge-container">
+                            <div class="gauge-fill" style="width: 68%;"></div>
+                        </div>
+                    </div>
+                    <button class="iris-secondary-button" type="button">Run Diagnostics</button>
+                </div>
+
+                <div class="charger-status-card">
+                    <div style="font-size: 0.9rem; color: var(--iris-text-secondary);">Live Output</div>
+                    <div style="font-size: 2rem; font-weight: bold; margin: 8px 0;">1.248 MW</div>
+                    <div style="color: var(--iris-success); font-size: 0.8rem;"><i class="fa-solid fa-arrow-up"></i> 12.5% vs yesterday</div>
+                </div>
+
+                <div class="charger-status-card iris-alert-card">
+                    <div style="display: flex; gap: 12px; color: var(--iris-error);">
+                        <i class="fa-solid fa-circle-exclamation" style="font-size: 1.5rem;"></i>
+                        <div>
+                            <div style="font-weight: bold;">Critical Alert</div>
+                            <div style="font-size: 0.85rem;">2 storage nodes at Eastfield are reporting sync failures.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="iris-map-panel">
+                <h3 style="margin-top: 0;">Live Energy Tracking</h3>
+                <div class="iris-map-placeholder">
+                    [Telemetry Map Placeholder]
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../references/app.js"></script>
+</body>
+</html>

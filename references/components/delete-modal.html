@@ -1,0 +1,24 @@
+<!-- Delete Confirmation Modal -->
+<div class="iris-modal delete-modal">
+  <div class="modal-body">
+    <div class="icon-warning"><i class="fas fa-exclamation-triangle"></i></div>
+    <h2>Delete this entity?</h2>
+    <p>This action is permanent and cannot be undone. All telemetry history will be archived.</p>
+  </div>
+  <div class="modal-actions">
+    <button class="btn btn-secondary">Cancel</button>
+    <button class="btn btn-danger">Delete Permanently</button>
+  </div>
+</div>
+
+<style>
+.delete-modal {
+  background: white;
+  padding: 32px;
+  border-radius: 8px;
+  text-align: center;
+  max-width: 400px;
+}
+.icon-warning { color: var(--iris-error); font-size: 48px; margin-bottom: 16px; }
+.btn-danger { background: var(--iris-error); color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+</style>

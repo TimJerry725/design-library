@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-product="energy">
+<head>
+  <meta charset="UTF-8">
+  <title>Iris Energy | Dashboard</title>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <style>
+    body {
+      margin: 0;
+      padding: var(--iris-page-padding);
+      background: var(--iris-bg);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .kpi-card,
+    .chart-container {
+      background: var(--iris-surface);
+      border: 1px solid var(--iris-border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .kpi-value {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 8px 0 0 0;
+    }
+
+    .kpi-label {
+      font-size: 0.875rem;
+      color: var(--iris-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .chart-container {
+      margin-top: 24px;
+      min-height: 300px;
+      background-image: linear-gradient(180deg, rgba(var(--iris-primary-rgb), 0.06), transparent 120px);
+    }
+
+    .chart-shell {
+      height: 220px;
+      border: 1px dashed var(--iris-border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--iris-text-secondary);
+      background: var(--iris-bg);
+    }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Healthy Nodes</div>
+      <div class="kpi-value" style="color: var(--iris-success);">128</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Live Output</div>
+      <div class="kpi-value">42.5 MW</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Critical Alerts</div>
+      <div class="kpi-value" style="color: var(--iris-error);">3</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Savings (MTD)</div>
+      <div class="kpi-value">$14,204</div>
+    </div>
+  </div>
+  <div class="chart-container">
+    <h3>Energy Output Over Time</h3>
+    <div class="chart-shell">[ChartGPU Output Placeholder]</div>
+  </div>
+  <script src="../references/app.js"></script>
+</body>
+</html>

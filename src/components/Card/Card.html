@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-product="iris">
+<head>
+    <meta charset="UTF-8">
+    <title>Card Component</title>
+    <link rel="stylesheet" href="../../../assets/css/theme.css">
+    <link rel="stylesheet" href="Card.css">
+</head>
+<body>
+    <div style="margin-bottom: 24px;">
+        <h2>Cards</h2>
+        <p>A container for displaying domain-specific content.</p>
+    </div>
+    <div class="component-demo">
+        <div class="ant-card">
+            <div class="ant-card-head">
+                <span>Asset Details Block</span>
+                <a href="#" style="color: var(--iris-primary); font-size: 14px; text-decoration: none;">More</a>
+            </div>
+            <div class="ant-card-body">
+                <p style="margin: 0 0 16px 0;">This is a premium card styled with Iris Suite tokens. It supports Light and Dark mode seamlessly.</p>
+                <div style="font-weight: bold; color: var(--iris-text);">Last synchronised: 2 mins ago</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+      window.addEventListener('message', (event) => {
+        if(event.data.theme) document.documentElement.setAttribute('data-theme', event.data.theme);
+        if(event.data.product) document.documentElement.setAttribute('data-product', event.data.product);
+      });
+    </script>
+</body>
+</html>

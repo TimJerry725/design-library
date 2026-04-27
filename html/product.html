@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-product="energy">
+<head>
+  <meta charset="UTF-8">
+  <title>Iris Energy | Product</title>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <style>
+    body {
+      margin: 0;
+      padding: var(--iris-page-padding);
+      background: var(--iris-bg);
+    }
+
+    .product-header {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+      padding: 56px 48px;
+      border-radius: 20px;
+      border: 1px solid var(--iris-border);
+      background:
+        linear-gradient(135deg, rgba(var(--iris-primary-rgb), 0.18), rgba(var(--iris-secondary-rgb), 0.14), rgba(var(--iris-tertiary-rgb), 0.18)),
+        var(--iris-surface);
+    }
+
+    .product-header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    .badge {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: var(--iris-brand-gradient);
+      color: var(--iris-primary-contrast);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--iris-surface);
+      border: 1px solid var(--iris-border);
+      padding: 24px;
+      border-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="product-header">
+    <span class="badge">IRIS ENERGY</span>
+    <h1>Distributed Energy Intelligence</h1>
+    <p>Track live generation, storage health, and operational anomalies across every connected energy site from a single shared platform.</p>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <h3>Generation Visibility</h3>
+      <p>Monitor solar, storage, and hybrid output with real-time telemetry and threshold-based alerting.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Node Diagnostics</h3>
+      <p>Inspect inverter status, firmware health, and sync behavior without leaving the operations workflow.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Grid Optimization</h3>
+      <p>Surface underperforming sites, capacity bottlenecks, and dispatch opportunities in one control plane.</p>
+    </div>
+  </div>
+  <script src="../references/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-product="iris">
+<head>
+    <meta charset="UTF-8">
+    <title>Input Component</title>
+    <link rel="stylesheet" href="../../../assets/css/theme.css">
+    <link rel="stylesheet" href="Input.css">
+</head>
+<body>
+    <div style="margin-bottom: 24px;">
+        <h2>Inputs & Toggles</h2>
+        <p>Forms and data entry components.</p>
+    </div>
+    <div class="component-demo">
+        <div class="demo-row">
+            <input type="text" class="ant-input" placeholder="Type something...">
+        </div>
+        <div class="demo-row">
+            <select class="ant-input" style="width: 250px;">
+                <option value="1">Option 1</option>
+                <option value="2">Option 2</option>
+            </select>
+        </div>
+        <div class="demo-row">
+            <label class="input-label">
+                <input type="checkbox" checked> Checkbox Label
+            </label>
+        </div>
+        <div class="demo-row">
+            <label class="input-label">
+                <input type="radio" name="r1" checked> Radio Selection
+            </label>
+        </div>
+    </div>
+    
+    <script>
+      window.addEventListener('message', (event) => {
+        if(event.data.theme) document.documentElement.setAttribute('data-theme', event.data.theme);
+        if(event.data.product) document.documentElement.setAttribute('data-product', event.data.product);
+      });
+    </script>
+</body>
+</html>

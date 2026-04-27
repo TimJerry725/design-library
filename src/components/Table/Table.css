@@ -1,0 +1,44 @@
+.ant-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--iris-border);
+  background: var(--iris-surface);
+}
+
+.ant-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.ant-table th {
+  background: var(--iris-surface-hover);
+  padding: 16px;
+  border-bottom: 1px solid var(--iris-border);
+  font-weight: 600;
+  color: var(--iris-text);
+  white-space: nowrap;
+}
+
+.ant-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--iris-divider);
+  color: var(--iris-text-secondary);
+}
+
+.ant-table tbody tr:hover td {
+  background: var(--iris-surface-hover);
+}
+
+/* Remove bottom border on last row */
+.ant-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.component-demo {
+  padding: 24px;
+  background: var(--iris-bg);
+  border-radius: 8px;
+}

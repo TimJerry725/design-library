@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-product="iris">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iris | Component Explorer</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { padding: 0; display: flex; height: 100vh; overflow: hidden; }
+    
+    .sidebar {
+      width: 260px;
+      background: var(--iris-surface);
+      border-right: 1px solid var(--iris-border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-header {
+      padding: 24px 24px 12px 24px;
+      font-size: 1.25rem;
+      color: var(--iris-primary);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 12px 24px 12px;
+    }
+
+    /* Ant Style Grouping */
+    .nav-group-title {
+      font-size: 13px;
+      color: var(--iris-text-tertiary);
+      margin: 24px 0 8px 12px;
+      text-transform: capitalize;
+    }
+
+    .nav-item {
+      padding: 10px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--iris-text-secondary);
+      margin-bottom: 2px;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .nav-item:hover { background: var(--iris-bg); color: var(--iris-text); }
+    .nav-item.active { background: var(--iris-nav-active-bg); color: var(--iris-primary); font-weight: 600; }
+
+    .main-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--iris-bg);
+    }
+
+    .topbar {
+      height: 64px;
+      background: var(--iris-surface);
+      border-bottom: 1px solid var(--iris-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .product-select {
+      background: var(--iris-surface);
+      color: var(--iris-text);
+      border: 1px solid var(--iris-border);
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .theme-toggle {
+      background: var(--iris-surface);
+      color: var(--iris-text);
+      border: 1px solid var(--iris-border);
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--iris-button-radius);
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover {
+      border-color: var(--iris-primary);
+      color: var(--iris-primary);
+    }
+
+    .preview-frame {
+      flex: 1;
+      border: none;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="sidebar-header">
+      Components
+    </div>
+    <div class="nav-list" id="navList">
+      <!-- Standard Overview Item -->
+      <div class="nav-item active" data-component="Overview" data-src="../src/components/Overview/Overview.html">Overview</div>
+      
+      <!-- General -->
+      <div class="nav-group-title">General</div>
+      <div class="nav-item" data-component="Button" data-src="../src/components/Button/Button.html">Button</div>
+      
+      <!-- Data Entry -->
+      <div class="nav-group-title">Data Entry</div>
+      <div class="nav-item" data-component="Input" data-src="../src/components/Input/Input.html">Input</div>
+      
+      <!-- Data Display -->
+      <div class="nav-group-title">Data Display</div>
+      <div class="nav-item" data-component="Card" data-src="../src/components/Card/Card.html">Card</div>
+      <div class="nav-item" data-component="Table" data-src="../src/components/Table/Table.html">Table</div>
+      <div class="nav-item" data-component="Badge" data-src="../src/components/Badge/Badge.html">Badge</div>
+      <div class="nav-item" data-component="Tabs" data-src="../src/components/Tabs/Tabs.html">Tabs</div>
+
+      <!-- Feedback -->
+      <div class="nav-group-title">Feedback</div>
+      <div class="nav-item" data-component="Alert" data-src="../src/components/Alert/Alert.html">Alert</div>
+    </div>
+  </div>
+
+  <div class="main-view">
+    <div class="topbar">
+      <h3 style="margin: 0; font-weight: normal; color: var(--iris-text);" id="viewTitle">Overview</h3>
+      <div class="toolbar-actions">
+        <select class="product-select" id="productSelect">
+          <option value="iris">Iris</option>
+          <option value="sense">Iris Sense</option>
+          <option value="energy">Iris Energy</option>
+          <option value="r-one">Iris R-one</option>
+          <option value="fleet">Iris Fleet</option>
+          <option value="echo">Iris Echo</option>
+          <option value="network">Iris Network</option>
+        </select>
+        <button class="theme-toggle" id="themeBtn" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+          <span class="iris-theme-toggle-icon" data-theme-toggle-icon aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <iframe class="preview-frame" id="previewFrame" src="../src/components/Overview/Overview.html"></iframe>
+  </div>
+
+  <script src="../references/app.js"></script>
+  <script>
+    const productSelect = document.getElementById('productSelect');
+    const html = document.documentElement;
+    const frame = document.getElementById('previewFrame');
+    const navItems = document.querySelectorAll('.nav-item');
+    const productLabels = {
+      iris: 'Iris',
+      sense: 'Iris Sense',
+      energy: 'Iris Energy',
+      'r-one': 'Iris R-one',
+      fleet: 'Iris Fleet',
+      echo: 'Iris Echo',
+      network: 'Iris Network'
+    };
+
+    function syncExplorerTitle(product) {
+      document.title = `${productLabels[product] || 'Iris'} | Component Explorer`;
+    }
+
+    productSelect.value = html.getAttribute('data-product') || 'iris';
+    syncExplorerTitle(productSelect.value);
+
+    function sendStateToFrame() {
+      if (!frame.contentWindow) {
+        return;
+      }
+
+      frame.contentWindow.postMessage({
+        theme: window.iris?.getTheme?.() || html.getAttribute('data-theme') || 'light',
+        product: html.getAttribute('data-product') || 'iris'
+      }, '*');
+    }
+
+    productSelect.addEventListener('change', (e) => {
+      const newProduct = e.target.value;
+      html.setAttribute('data-product', newProduct);
+      syncExplorerTitle(newProduct);
+      sendStateToFrame();
+    });
+
+    frame.addEventListener('load', sendStateToFrame);
+    window.addEventListener('iris-theme-change', (event) => {
+      if (!frame.contentWindow) {
+        return;
+      }
+
+      frame.contentWindow.postMessage({ theme: event.detail.theme }, '*');
+    });
+
+    function activateNav(item) {
+      navItems.forEach(n => n.classList.remove('active'));
+      item.classList.add('active');
+      frame.src = item.getAttribute('data-src');
+      document.getElementById('viewTitle').textContent = item.textContent;
+    }
+
+    navItems.forEach(item => {
+      item.addEventListener('click', () => activateNav(item));
+    });
+
+    window.addEventListener('message', (event) => {
+      if(event.data && event.data.action === 'navigate') {
+        const targetItem = Array.from(navItems).find(n => n.getAttribute('data-component') === event.data.component);
+        if(targetItem) {
+          activateNav(targetItem);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

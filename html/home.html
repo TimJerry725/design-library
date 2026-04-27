@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-product="energy">
+<head>
+  <meta charset="UTF-8">
+  <title>Iris Energy | Home</title>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      min-height: 100vh;
+      background: var(--iris-bg);
+      color: var(--iris-text);
+    }
+
+    .sidebar {
+      width: 248px;
+      background: var(--iris-surface);
+      border-right: 1px solid var(--iris-border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo {
+      padding: 24px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--iris-primary);
+      letter-spacing: -0.03em;
+    }
+
+    .nav-item {
+      padding: 12px 24px;
+      color: var(--iris-text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-item.active {
+      background: var(--iris-nav-active-bg);
+      color: var(--iris-primary);
+      font-weight: 600;
+    }
+
+    .main {
+      flex: 1;
+      padding: var(--iris-page-padding);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-card {
+      background: var(--iris-surface);
+      border: 1px solid var(--iris-border);
+      border-radius: 16px;
+      padding: 48px;
+      background-image: var(--iris-brand-glow);
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .metric {
+      background: var(--iris-surface);
+      border: 1px solid var(--iris-border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .metric-label {
+      color: var(--iris-text-secondary);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .metric-value {
+      margin-top: 8px;
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 24px;
+      border-radius: var(--iris-button-radius);
+      text-decoration: none;
+      color: var(--iris-primary-contrast);
+      background: var(--iris-brand-gradient);
+      box-shadow: 0 12px 24px rgba(var(--iris-primary-rgb), 0.18);
+    }
+  </style>
+</head>
+<body>
+  <nav class="sidebar">
+    <div class="logo">IRIS ENERGY</div>
+    <a href="#" class="nav-item active">Overview</a>
+    <a href="#" class="nav-item">Generation Sites</a>
+    <a href="#" class="nav-item">Storage Hubs</a>
+    <a href="#" class="nav-item">Alerts</a>
+  </nav>
+  <main class="main">
+    <header class="header">
+      <h1>Welcome back, Timothy</h1>
+    </header>
+    <section class="hero-card">
+      <h2>Coordinate your generation, storage, and site telemetry in one place.</h2>
+      <p>Monitor live output, react to threshold breaches, and manage distributed energy assets with the Iris Energy palette and shared component system.</p>
+      <a href="dashboard.html" class="btn-primary">Open Dashboard</a>
+    </section>
+    <section class="metric-row">
+      <div class="metric">
+        <div class="metric-label">Live Output</div>
+        <div class="metric-value">1.24 MW</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Healthy Nodes</div>
+        <div class="metric-value">128</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Critical Alerts</div>
+        <div class="metric-value">3</div>
+      </div>
+    </section>
+  </main>
+  <script src="../references/app.js"></script>
+</body>
+</html>

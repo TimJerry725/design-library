@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-product="iris">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iris Design Library Preview</title>
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--iris-bg);
+      color: var(--iris-text);
+      font-family: var(--font-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at top left, rgba(var(--iris-secondary-rgb), 0.18), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(var(--iris-tertiary-rgb), 0.18), transparent 28%);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    header {
+      width: 100%;
+      padding: 60px 20px;
+      background: var(--iris-brand-glow);
+      border-bottom: 1px solid var(--iris-border);
+    }
+
+    .hero-shell {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .hero-topbar {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--iris-border);
+      background: var(--iris-surface);
+      color: var(--iris-text);
+      border-radius: 999px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--iris-primary);
+      color: var(--iris-primary);
+      box-shadow: 0 10px 20px rgba(var(--iris-primary-rgb), 0.14);
+    }
+
+    .hero-content {
+      text-align: center;
+    }
+
+    .hero-logo {
+      width: min(540px, 86vw);
+      height: auto;
+      display: none;
+      margin: 0 auto;
+      filter: drop-shadow(0 18px 36px rgba(var(--iris-primary-rgb), 0.14));
+    }
+
+    [data-theme='light'] .hero-logo-light {
+      display: block;
+    }
+
+    [data-theme='dark'] .hero-logo-dark {
+      display: block;
+    }
+
+    .container {
+      max-width: 1000px;
+      width: 100%;
+      padding: var(--iris-page-padding) 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .section-title {
+      grid-column: 1 / -1;
+      margin-top: 40px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--iris-primary);
+      border-bottom: 1px solid var(--iris-border);
+      padding-bottom: 8px;
+    }
+
+    .card {
+      background: var(--iris-surface);
+      border: 1px solid var(--iris-border);
+      border-radius: 12px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      border-color: var(--iris-primary);
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(var(--iris-primary-rgb), 0.18);
+    }
+
+    .card::after {
+      content: '→';
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      font-size: 1.5rem;
+      color: var(--iris-primary);
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover::after {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--iris-text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      background: var(--iris-accent-soft);
+      color: var(--iris-primary);
+      border-radius: 4px;
+      font-size: 0.75rem;
+      width: fit-content;
+    }
+
+    footer {
+      margin-top: auto;
+      padding: var(--iris-page-padding);
+      color: var(--iris-text-secondary);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding: 24px 16px 48px 16px;
+      }
+
+      .hero-shell {
+        gap: 24px;
+      }
+
+      .theme-toggle {
+        width: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero-shell">
+      <div class="hero-topbar">
+        <button class="theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+          <span class="iris-theme-toggle-icon" data-theme-toggle-icon aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="hero-content">
+        <img class="hero-logo hero-logo-light" src="assets/Logos/Iris-Steam-A-Light-Mode.svg" alt="Iris logo for light mode">
+        <img class="hero-logo hero-logo-dark" src="assets/Logos/Iris-Steam-A-Dark-Mode.svg" alt="Iris logo for dark mode">
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="section-title">Core Pages</div>
+    
+    <a href="html/layout-preview.html" class="card">
+      <span class="badge">PRO TEMPLATE</span>
+      <h3>Master Layout Hub</h3>
+      <p>Integrated sidebar, header, and live domain components with theme switching logic.</p>
+    </a>
+
+    <a href="html/home.html" class="card">
+      <span class="badge">TEMPLATE</span>
+      <h3>Home Workspace</h3>
+      <p>The centralized hub for all Iris Suite products and asset overviews.</p>
+    </a>
+
+    <a href="html/dashboard.html" class="card">
+      <span class="badge">DASHBOARD</span>
+      <h3>Telemetry Monitoring</h3>
+      <p>High-density KPI cards and real-time energy consumption charts.</p>
+    </a>
+
+    <a href="html/listing.html" class="card">
+      <span class="badge">LIST</span>
+      <h3>Asset Management</h3>
+      <p>Efficient data tables for tracking chargers, nodes, and vehicle fleets.</p>
+    </a>
+
+    <a href="html/detail.html" class="card">
+      <span class="badge">DETAIL</span>
+      <h3>Asset Intelligence</h3>
+      <p>Deep-dive telemetry logs and diagnostic controls for individual assets.</p>
+    </a>
+
+    <a href="html/product.html" class="card">
+      <span class="badge">MARKETING</span>
+      <h3>Product Features</h3>
+      <p>Showcase for advanced vehicle telematics and energy nodes.</p>
+    </a>
+
+    <a href="html/settings.html" class="card">
+      <span class="badge">ADMIN</span>
+      <h3>Platform Settings</h3>
+      <p>Global configurations for tenants, network thresholds, and security.</p>
+    </a>
+
+    <a href="html/empty-state.html" class="card">
+      <span class="badge">UTILITY</span>
+      <h3>Empty Experience</h3>
+      <p>Standardized onboarding flow for new tenants without data.</p>
+    </a>
+
+    <div class="section-title">Documentation</div>
+
+    <a href="html/components.html" class="card">
+      <span class="badge">KITCHEN SINK</span>
+      <h3>Component Lab</h3>
+      <p>A complete showcase of all themed Ant Design components with Light/Dark support.</p>
+    </a>
+
+    <a href="html/typography.html" class="card">
+      <span class="badge">TYPE SYSTEM</span>
+      <h3>Typography Library</h3>
+      <p>Heading classes, body styles, IBM Plex roles, and a full hierarchy breakdown.</p>
+    </a>
+
+    <a href="references/tokens.md" class="card">
+      <span class="badge">DOCS</span>
+      <h3>Design Tokens</h3>
+      <p>Color palettes, IBM Plex typography, and 8px spacing rules.</p>
+    </a>
+
+    <a href="references/products.md" class="card">
+      <span class="badge">DOCS</span>
+      <h3>Product Colors</h3>
+      <p>All product palettes for light and dark mode, backgrounds, and activation keys.</p>
+    </a>
+
+    <a href="html/grid-system.html" class="card">
+      <span class="badge">SPACING</span>
+      <h3>8px Grid System</h3>
+      <p>Spacing tokens, margin and padding utilities, and layout rules for every product.</p>
+    </a>
+
+    <a href="references/patterns.md" class="card">
+      <span class="badge">DOCS</span>
+      <h3>UI Patterns</h3>
+      <p>Standardized layouts for forms, tables, and KPI rows.</p>
+    </a>
+  </div>
+
+  <footer>
+    &copy; 2026 Iris Suite | Advanced Agentic Coding System
+  </footer>
+
+  <script src="references/app.js"></script>
+</body>
+</html>

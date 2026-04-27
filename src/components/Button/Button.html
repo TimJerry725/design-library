@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-product="iris">
+<head>
+    <meta charset="UTF-8">
+    <title>Button Component</title>
+    <link rel="stylesheet" href="../../../assets/css/theme.css">
+    <link rel="stylesheet" href="Button.css">
+</head>
+<body>
+    <div style="margin-bottom: 24px;">
+        <h2>Button Variables</h2>
+        <p>Iris themed button variants mimicking Ant Design's core logic.</p>
+    </div>
+    <div class="component-demo">
+        <button class="ant-btn ant-btn-primary">Primary Button</button>
+        <button class="ant-btn">Default Button</button>
+        <button class="ant-btn ant-btn-dashed">Dashed Button</button>
+        <button class="ant-btn ant-btn-text">Text Button</button>
+        <button class="ant-btn ant-btn-link">Link Button</button>
+    </div>
+    
+    <script>
+      window.addEventListener('message', (event) => {
+        if(event.data.theme) document.documentElement.setAttribute('data-theme', event.data.theme);
+        if(event.data.product) document.documentElement.setAttribute('data-product', event.data.product);
+      });
+    </script>
+</body>
+</html>

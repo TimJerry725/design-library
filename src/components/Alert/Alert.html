@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-product="iris">
+<head>
+    <meta charset="UTF-8">
+    <title>Alert Component</title>
+    <link rel="stylesheet" href="../../../assets/css/theme.css">
+    <link rel="stylesheet" href="Alert.css">
+</head>
+<body>
+    <div style="margin-bottom: 24px;">
+        <h2>Alerts (Feedback)</h2>
+        <p>In-page notifications for system states or action results.</p>
+    </div>
+    
+    <div class="component-demo">
+        <div class="ant-alert ant-alert-success">
+            <div><span class="strong-text">Success:</span> Your configuration changes have been applied dynamically across the fleet.</div>
+        </div>
+        
+        <div class="ant-alert ant-alert-error">
+            <div><span class="strong-text">Critical Error:</span> Failed to synchronize with the external energy node. Telemetry paused.</div>
+        </div>
+        
+        <div class="ant-alert ant-alert-info">
+            <div><span class="strong-text">Information:</span> A new firmware update (v2.14.0) is available for 12 chargers.</div>
+        </div>
+    </div>
+    
+    <script>
+      window.addEventListener('message', (event) => {
+        if(event.data.theme) document.documentElement.setAttribute('data-theme', event.data.theme);
+        if(event.data.product) document.documentElement.setAttribute('data-product', event.data.product);
+      });
+    </script>
+</body>
+</html>

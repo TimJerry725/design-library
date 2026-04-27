@@ -1,0 +1,27 @@
+{
+  "actions": {
+    "add": "plus",
+    "delete": "trash-alt",
+    "edit": "edit",
+    "search": "search",
+    "filter": "filter",
+    "export": "download",
+    "refresh": "sync-alt"
+  },
+  "status": {
+    "success": "check-circle",
+    "warning": "exclamation-triangle",
+    "error": "times-circle",
+    "info": "info-circle",
+    "online": "wifi",
+    "offline": "wifi-slash",
+    "faulted": "bolt"
+  },
+  "navigation": {
+    "dashboard": "tachometer-alt",
+    "fleet": "truck",
+    "energy": "charging-station",
+    "assets": "boxes",
+    "settings": "cog"
+  }
+}

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-product="iris">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iris | 8px Grid System</title>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(var(--iris-secondary-rgb), 0.14), transparent 26%),
+        radial-gradient(circle at bottom right, rgba(var(--iris-tertiary-rgb), 0.14), transparent 30%),
+        var(--iris-bg);
+    }
+
+    .grid-page {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+      display: grid;
+      gap: 24px;
+      box-sizing: border-box;
+    }
+
+    .grid-hero,
+    .grid-section {
+      background: var(--iris-surface);
+      border: 1px solid var(--iris-border);
+      border-radius: 24px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.08);
+    }
+
+    .grid-hero {
+      padding: 36px;
+      background-image:
+        linear-gradient(135deg, rgba(var(--iris-primary-rgb), 0.12), rgba(var(--iris-secondary-rgb), 0.07), rgba(var(--iris-tertiary-rgb), 0.1)),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 70%);
+    }
+
+    .grid-hero-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .grid-theme-toggle {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border: 1px solid var(--iris-border);
+      border-radius: 999px;
+      background: var(--iris-surface);
+      color: var(--iris-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .grid-theme-toggle:hover {
+      transform: translateY(-1px);
+      border-color: var(--iris-primary);
+      color: var(--iris-primary);
+      box-shadow: 0 14px 28px rgba(var(--iris-primary-rgb), 0.16);
+    }
+
+    .grid-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.9fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .grid-hero-copy {
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .grid-hero-copy .iris-h1 {
+      max-width: 15ch;
+      margin: 0;
+      font-size: var(--iris-type-h1-size);
+      line-height: var(--iris-type-h1-line);
+    }
+
+    .grid-hero-copy .iris-body-lg {
+      max-width: 54ch;
+      margin: 0;
+    }
+
+    .grid-summary {
+      display: grid;
+      gap: 14px;
+    }
+
+    .grid-summary-card {
+      border: 1px solid var(--iris-border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      background:
+        linear-gradient(180deg, rgba(var(--iris-primary-rgb), 0.06), rgba(var(--iris-primary-rgb), 0.02)),
+        var(--iris-surface);
+      display: grid;
+      gap: 8px;
+    }
+
+    .grid-summary-value {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .grid-section {
+      padding: 32px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .grid-section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+      gap: 20px;
+      align-items: end;
+    }
+
+    .grid-scale {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-scale-card,
+    .grid-utility-card,
+    .grid-rule-card {
+      border: 1px solid var(--iris-border);
+      border-radius: 20px;
+      padding: 22px;
+      background:
+        linear-gradient(180deg, rgba(var(--iris-primary-rgb), 0.03), transparent 75%),
+        var(--iris-surface);
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-scale-preview {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .grid-scale-bar {
+      height: 16px;
+      border-radius: 999px;
+      background: var(--iris-brand-gradient);
+      box-shadow: 0 12px 24px rgba(var(--iris-primary-rgb), 0.18);
+    }
+
+    .grid-scale-meta {
+      display: grid;
+      gap: 6px;
+    }
+
+    .grid-token-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .grid-utility-grid,
+    .grid-rule-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .grid-example {
+      border: 1px dashed var(--iris-accent-border);
+      border-radius: 16px;
+      padding: 18px;
+      background: rgba(var(--iris-primary-rgb), 0.04);
+      display: grid;
+      gap: 12px;
+    }
+
+    .grid-example-shell {
+      display: grid;
+      gap: var(--iris-space-16);
+    }
+
+    .grid-box {
+      border-radius: 12px;
+      background: rgba(var(--iris-primary-rgb), 0.12);
+      color: var(--iris-primary);
+      border: 1px solid rgba(var(--iris-primary-rgb), 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      font-family: var(--font-heading);
+      font-size: 0.8125rem;
+    }
+
+    .grid-rule-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      color: var(--iris-text-secondary);
+    }
+
+    @media (max-width: 1080px) {
+      .grid-hero-grid,
+      .grid-section-head {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-hero-copy .iris-h1 {
+        max-width: 12ch;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .grid-scale,
+      .grid-utility-grid,
+      .grid-rule-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-page {
+        padding: 20px 16px 48px;
+      }
+
+      .grid-hero,
+      .grid-section {
+        padding: 20px;
+        border-radius: 20px;
+      }
+
+      .grid-hero-copy .iris-h1 {
+        max-width: 100%;
+      }
+
+      .grid-scale-card,
+      .grid-utility-card,
+      .grid-rule-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="grid-page">
+    <section class="grid-hero">
+      <div class="grid-hero-topbar">
+        <div class="iris-label" style="color: var(--iris-primary);">8px Grid System</div>
+        <button class="grid-theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+          <span class="iris-theme-toggle-icon" data-theme-toggle-icon aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="grid-hero-grid">
+        <div class="grid-hero-copy">
+          <div class="iris-h1">One spacing rhythm for every Iris product.</div>
+          <p class="iris-body-lg">Use an 8px base grid for all product layouts, margins, padding, and internal component spacing. Keep `4px` as the only micro-step when the UI needs a tighter adjustment.</p>
+        </div>
+
+        <div class="grid-summary">
+          <article class="grid-summary-card">
+            <div class="iris-label">Base Unit</div>
+            <div class="grid-summary-value">8px</div>
+            <p class="iris-body-sm">Default spacing unit for all product surfaces.</p>
+          </article>
+
+          <article class="grid-summary-card">
+            <div class="iris-label">Micro Unit</div>
+            <div class="grid-summary-value">4px</div>
+            <p class="iris-body-sm">Only for tight chip spacing, icon offsets, and compact controls.</p>
+          </article>
+
+          <article class="grid-summary-card">
+            <div class="iris-label">Layout Grid</div>
+            <div class="grid-summary-value">12 Col</div>
+            <p class="iris-body-sm">Use with a standard `24px` gutter across product pages.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-section">
+      <div class="grid-section-head">
+        <div>
+          <div class="iris-label">Spacing Scale</div>
+          <div class="iris-h3">Tokens You Can Use Across All Products</div>
+        </div>
+        <p class="iris-body-sm">These values are built into the shared theme as tokens like <span class="iris-code">--iris-space-24</span> and should be your default source of truth.</p>
+      </div>
+
+      <div class="grid-scale">
+        <article class="grid-scale-card">
+          <div class="grid-scale-preview">
+            <div class="grid-scale-bar" style="width: 4px;"></div>
+            <div class="grid-scale-meta">
+              <span class="iris-code">--iris-space-4</span>
+              <div class="iris-h5">4px</div>
+            </div>
+          </div>
+          <p class="iris-body-sm">Micro spacing for chips, badges, icon adjustments, and dense UI details.</p>
+        </article>
+
+        <article class="grid-scale-card">
+          <div class="grid-scale-preview">
+            <div class="grid-scale-bar" style="width: 8px;"></div>
+            <div class="grid-scale-meta">
+              <span class="iris-code">--iris-space-8</span>
+              <div class="iris-h5">8px</div>
+            </div>
+          </div>
+          <p class="iris-body-sm">Base unit for compact gaps and the smallest standard rhythm.</p>
+        </article>
+
+        <article class="grid-scale-card">
+          <div class="grid-scale-preview">
+            <div class="grid-scale-bar" style="width: 16px;"></div>
+            <div class="grid-scale-meta">
+              <span class="iris-code">--iris-space-16</span>
+              <div class="iris-h5">16px</div>
+            </div>
+          </div>
+          <p class="iris-body-sm">Small card padding, input spacing, and secondary content gaps.</p>
+        </article>
+
+        <article class="grid-scale-card">
+          <div class="grid-scale-preview">
+            <div class="grid-scale-bar" style="width: 24px;"></div>
+            <div class="grid-scale-meta">
+              <span class="iris-code">--iris-space-24</span>
+              <div class="iris-h5">24px</div>
+            </div>
+          </div>
+          <p class="iris-body-sm">Default card padding and common section spacing inside product screens.</p>
+        </article>
+
+        <article class="grid-scale-card">
+          <div class="grid-scale-preview">
+            <div class="grid-scale-bar" style="width: 32px;"></div>
+            <div class="grid-scale-meta">
+              <span class="iris-code">--iris-space-32</span>
+              <div class="iris-h5">32px</div>
+            </div>
+          </div>
+          <p class="iris-body-sm">Primary page gutter and major spacing between modules.</p>
+        </article>
+
+        <article class="grid-scale-card">
+          <div class="grid-scale-preview">
+            <div class="grid-scale-bar" style="width: 48px;"></div>
+            <div class="grid-scale-meta">
+              <span class="iris-code">--iris-space-48</span>
+              <div class="iris-h5">48px</div>
+            </div>
+          </div>
+          <p class="iris-body-sm">Large section separation for landing surfaces and long-form layouts.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="grid-section">
+      <div class="grid-section-head">
+        <div>
+          <div class="iris-label">Utilities</div>
+          <div class="iris-h3">Margin, Padding, And Gap Classes</div>
+        </div>
+        <p class="iris-body-sm">These utilities are already available globally in the shared theme and can be used directly in product pages.</p>
+      </div>
+
+      <div class="grid-utility-grid">
+        <article class="grid-utility-card">
+          <div class="iris-h5">Padding</div>
+          <div class="grid-chip-row">
+            <span class="iris-code">.iris-p-24</span>
+            <span class="iris-code">.iris-px-32</span>
+            <span class="iris-code">.iris-py-16</span>
+            <span class="iris-code">.iris-pt-24</span>
+            <span class="iris-code">.iris-pb-24</span>
+          </div>
+          <div class="grid-example">
+            <div class="iris-body-sm">Example shell with <span class="iris-code">.iris-p-24</span></div>
+            <div class="grid-box iris-p-24">24px Padding</div>
+          </div>
+        </article>
+
+        <article class="grid-utility-card">
+          <div class="iris-h5">Margin</div>
+          <div class="grid-chip-row">
+            <span class="iris-code">.iris-m-24</span>
+            <span class="iris-code">.iris-mx-32</span>
+            <span class="iris-code">.iris-my-16</span>
+            <span class="iris-code">.iris-mt-32</span>
+            <span class="iris-code">.iris-mb-24</span>
+          </div>
+          <div class="grid-example">
+            <div class="iris-body-sm">Example stack with <span class="iris-code">.iris-mb-16</span></div>
+            <div class="grid-example-shell">
+              <div class="grid-box iris-mb-16">Block A</div>
+              <div class="grid-box">Block B</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid-utility-card">
+          <div class="iris-h5">Gap</div>
+          <div class="grid-chip-row">
+            <span class="iris-code">.iris-gap-8</span>
+            <span class="iris-code">.iris-gap-16</span>
+            <span class="iris-code">.iris-gap-24</span>
+            <span class="iris-code">.iris-gap-32</span>
+          </div>
+          <div class="grid-example">
+            <div class="iris-body-sm">Example grid with <span class="iris-code">.iris-gap-16</span></div>
+            <div class="grid-example-shell iris-gap-16" style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr));">
+              <div class="grid-box">Cell 1</div>
+              <div class="grid-box">Cell 2</div>
+              <div class="grid-box">Cell 3</div>
+              <div class="grid-box">Cell 4</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="grid-section">
+      <div class="grid-section-head">
+        <div>
+          <div class="iris-label">Product Rules</div>
+          <div class="iris-h3">How The 8px System Should Be Used</div>
+        </div>
+        <p class="iris-body-sm">Keep the products visually different in color and content, but structurally consistent in spacing.</p>
+      </div>
+
+      <div class="grid-rule-grid">
+        <article class="grid-rule-card">
+          <div class="iris-h5">Dashboard Pages</div>
+          <ul class="grid-rule-list iris-body-sm">
+            <li>Use `32px` page padding.</li>
+            <li>Use `24px` between KPI cards and chart modules.</li>
+            <li>Use `24px` card padding by default.</li>
+          </ul>
+        </article>
+
+        <article class="grid-rule-card">
+          <div class="iris-h5">Tables And Lists</div>
+          <ul class="grid-rule-list iris-body-sm">
+            <li>Use `24px` between toolbar and table.</li>
+            <li>Use `16px` table cell padding for comfortable density.</li>
+            <li>Use `8px` to `16px` between filter controls.</li>
+          </ul>
+        </article>
+
+        <article class="grid-rule-card">
+          <div class="iris-h5">Detail And Form Views</div>
+          <ul class="grid-rule-list iris-body-sm">
+            <li>Use `24px` between sections inside a form or detail panel.</li>
+            <li>Use `16px` inside small groups and field clusters.</li>
+            <li>Use `4px` only for very dense inline metadata.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="../references/app.js"></script>
+</body>
+</html>
